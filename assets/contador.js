@@ -24,7 +24,10 @@
   /* Conteo sin cookies */
   var CF=meta('didi-cloudflare');
   function contar(){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon',JSON.stringify({token:CF}));d.head.appendChild(s)}
-  if(CF&&!interno){if(d.readyState==='complete')contar();else addEventListener('load',contar)}
+  /* 3/12 (Débora: «Sí, demoralo»): el conteo arranca 3 s después de la carga. Los tiempos reales no cambiaban, pero el simulador de Lighthouse contaba el script de Cloudflare
+     y bajaba el puntaje a 97–99. Quien se va antes de 3 s no se cuenta. */
+  function programar(){setTimeout(contar,3000)}
+  if(CF&&!interno){if(d.readyState==='complete')programar();else addEventListener('load',programar)}
 
   /* Origen para el formulario (solo esta página, nada guardado) */
   var oi=d.querySelector('form.s-form input[name="origen"]');if(!oi)return;
