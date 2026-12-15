@@ -14,7 +14,7 @@ a{color:inherit}
 .s-menu summary{list-style:none;cursor:pointer}.s-menu summary::-webkit-details-marker{display:none}
 .s-menu .d-menu{position:absolute;right:0;top:56px;min-width:220px;z-index:30}
 .s-cta{margin-inline-start:0}
-@media(min-width:760px){.s-head nav:not(.s-lang){display:flex}.s-menu{display:none}}
+@media(min-width:1000px){.s-head nav:not(.s-lang){display:flex}.s-menu{display:none}}
 @media(max-width:759px){.s-cta{display:none}}
 .s-hero{padding:clamp(48px,9vw,112px) 0 clamp(32px,6vw,56px)}
 .s-hero h1{font:700 clamp(2.5rem,7vw,4rem)/1.02 var(--d-sans);letter-spacing:-.02em;margin:0 0 20px}
@@ -795,3 +795,18 @@ html[lang="es"] .s-cta{min-width:134px}html[lang="en"] .s-cta{min-width:150px}ht
 .s-rtile:focus-visible{outline:none;background:var(--d-container);box-shadow:var(--d-focus)}
 .s-rtile:focus-visible .s-rtile__go{background:var(--d-dato-cont);color:var(--d-on-dato-cont)}
 @media (prefers-reduced-motion:reduce){.s-rtile,.s-rtile .s-rtile__go{transition:none}.s-rtile:hover{transform:none}}
+/* ---- Filas justificadas (Casos, 15/12/2026): cada fila ocupa todo el ancho y sus piezas quedan a la misma altura, enteras y sin huecos.
+   En computadora, el caso que las usa aprovecha todo el ancho del contenedor (el texto sigue en su medida de lectura). ---- */
+.s-filas{display:grid;gap:12px;margin:24px 0 8px}
+.s-fila{display:flex;gap:12px;align-items:stretch}
+.s-fila>*{flex:var(--r,1) 1 0;min-width:0;margin:0;position:relative}
+.s-fila .s-mosaic__item{margin:0;overflow:hidden}
+.s-fila .s-mosaic__item img{height:100%;object-fit:cover}
+.s-fila__pila{display:flex;flex-direction:column;gap:12px}
+.s-fila__pila .s-mosaic__item{flex:1 1 0;min-height:0}
+.s-fila__pila .s-mosaic__item img{position:absolute;inset:0;width:100%;height:100%}
+.s-filas__nota{font:400 .75rem/1rem var(--d-mono);color:var(--d-on-var);margin:0 0 8px;max-width:80ch}
+.s-art .s-filas__nota{font:400 .75rem/1rem var(--d-mono);margin:0 0 8px;max-width:80ch}
+@media(min-width:1100px){.s-case:has(.s-filas){grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:600px){.s-fila{flex-direction:column}.s-fila>*,.s-fila__pila .s-mosaic__item{flex:none}.s-fila .s-mosaic__item img,.s-fila__pila .s-mosaic__item img{position:static;height:auto}}
+/* ---- fin de filas justificadas ---- */
