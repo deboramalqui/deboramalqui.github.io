@@ -42,4 +42,3 @@
 
 - [Brands](https://www.malquidebora.com/en/marcas/index.html): Four brands: logo, versions, uses, the idea and the path that led there.
 - [Spanish version](https://www.malquidebora.com/es/index.html)
-- [Hebrew version](https://www.malquidebora.com/he/index.html)

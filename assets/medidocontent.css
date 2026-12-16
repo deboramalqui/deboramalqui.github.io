@@ -1,0 +1,49 @@
+/* Página «Medido Content»: pared de reels por día, con reproductor. Componentes y colores de DiDí; las portadas son de Medido. */
+.s-art .mc-flow .s-flow__row{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.mc-w{display:grid;gap:28px;margin:22px 0 30px}
+.mc-d{display:grid;grid-template-columns:3fr 4fr;gap:10px 20px;align-items:start}
+.mc-d--cola{grid-template-columns:minmax(0,1fr)}
+.s-art h3.mc-d__t{grid-column:1/-1;margin:0;font:600 .875rem/1.25rem var(--d-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--d-on)}
+.mc-g{display:grid;gap:8px;min-width:0;border-top:2px solid var(--c);padding-top:8px}
+.mc-g__l{display:block;font:500 .6875rem/1rem var(--d-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.mc-g__g{display:grid;gap:6px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.mc-r{position:relative;display:block;width:100%;padding:0;border:0;box-shadow:0 0 0 1px var(--d-outline-var);background:var(--d-low);aspect-ratio:3/4;overflow:hidden;cursor:pointer;color:#fff}
+.mc-r img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .35s var(--d-ease)}
+.mc-r__p{position:absolute;inset-block-end:6px;inset-inline-end:6px;width:26px;height:26px;border-radius:50%;background:rgba(10,19,34,.82);display:grid;place-items:center;transition:background-color .2s var(--d-ease),scale .2s var(--d-ease)}
+.mc-r__p svg{width:12px;height:12px;margin-inline-start:2px}
+.mc-r__b{position:absolute;inset-block-start:6px;inset-inline-end:6px;padding:1px 6px;font:600 .625rem/1rem var(--d-mono);letter-spacing:.04em;background:var(--d-accion);color:var(--d-on-color,#0A1322)}
+.mc-r:hover img,.mc-r:focus-visible img{scale:1.05}
+.mc-r:hover .mc-r__p,.mc-r:focus-visible .mc-r__p{background:var(--d-accion);color:#0A1322;scale:1.12}
+.mc-r:focus-visible{outline:2px solid var(--d-nav);outline-offset:2px}
+.mc-crit{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.mc-acc{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+dialog.mc-p{border:0;padding:0;background:var(--d-low);color:var(--d-on);width:fit-content;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:hidden}
+dialog.mc-p[open]{display:grid;grid-template-columns:auto minmax(260px,340px)}
+dialog.mc-p::backdrop{background:rgba(5,10,20,.8)}
+.mc-p__v{background:#000;display:grid;min-width:0;min-height:0}
+.mc-p__v video{display:block;height:min(760px,calc(100dvh - 32px));aspect-ratio:9/16;width:auto;max-width:100%;background:#000}
+.mc-p__i{padding:56px 24px 24px;display:grid;gap:10px;align-content:start;min-width:0}
+.mc-p__c{font:500 .6875rem/1rem var(--d-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--d-atencion)}
+.mc-p__t{margin:0;font:600 1.5rem/1.9rem var(--d-sans);letter-spacing:-.01em;text-align:start}
+.mc-p__m{display:flex;flex-wrap:wrap;gap:4px 14px;font:400 .8125rem/1.25rem var(--d-mono);color:var(--d-on-var)}
+.mc-p__ab{display:grid;gap:8px;margin-top:8px;padding-top:14px;border-top:1px solid var(--d-outline-var);justify-items:start}
+.mc-p__ab[hidden]{display:none}
+.mc-p__ab small{font:400 .8125rem/1.25rem var(--d-mono);color:var(--d-on-var)}
+.mc-p__nav{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.mc-p__n{font:500 .8125rem var(--d-mono);color:var(--d-on-var);font-variant-numeric:tabular-nums}
+.mc-p__x{position:absolute;inset-block-start:6px;inset-inline-end:6px;background:rgba(10,19,34,.82);color:#fff;z-index:2}
+@media(max-width:700px){
+ .mc-d{grid-template-columns:minmax(0,1fr);gap:12px}
+ .mc-d--cola .mc-g__g{--n:4!important}
+ dialog.mc-p{width:100vw;max-width:none;height:100dvh;max-height:none}
+ dialog.mc-p[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ .mc-p__v{position:relative;overflow:hidden}
+ .mc-p__v video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+ .mc-p__i{padding:14px 16px 18px;gap:6px}
+ .mc-p__t{font-size:1.1875rem;line-height:1.5rem}
+ .mc-p__ab{margin-top:4px;padding-top:10px;display:flex;flex-wrap:wrap;align-items:center}
+ .mc-p__nav{margin-top:6px}
+}
+/* entrada: solo si el navegador avisa cuando cada fila entra en pantalla y la persona no pidió menos movimiento */
+.mc-js .mc-in .mc-r,.mc-js .mc-in .s-flow__box{opacity:0;translate:0 12px;transition:opacity .45s var(--d-ease),translate .45s var(--d-ease);transition-delay:calc(var(--i,0)*45ms)}
+.mc-js .mc-in.is-in .mc-r,.mc-js .mc-in.is-in .s-flow__box{opacity:1;translate:0 0}
