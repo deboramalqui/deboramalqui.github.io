@@ -29,7 +29,7 @@
     requestAnimationFrame(function(){requestAnimationFrame(draw)});
   }
   var draw=function(){
-    var slots=all.filter(function(li){return li.parentNode&&li.parentNode.classList&&li.parentNode.classList.contains('c-row')}).sort(function(a,b){return a.getAttribute('data-i')-b.getAttribute('data-i')});
+    var slots=all.filter(function(li){return road.contains(li)}).sort(function(a,b){return a.getAttribute('data-i')-b.getAttribute('data-i')});
     if(!slots.length){bg.setAttribute('d','');fg.setAttribute('d','');return}
     var sr=stage.getBoundingClientRect(); svg.setAttribute('viewBox','0 0 '+sr.width+' '+sr.height);
     var pts=slots.map(function(s){var n=(s.querySelector('.c-node')||s.querySelector('.c-dot')).getBoundingClientRect();return{x:n.left-sr.left+n.width/2,y:n.top-sr.top+n.height/2}});
