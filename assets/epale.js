@@ -28,4 +28,22 @@
     bt.forEach(function(x,k){x.addEventListener('click',function(){toco=true;pon(k)})});
     if(!quieto&&'IntersectionObserver' in window){var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io3.disconnect();setTimeout(function(){if(!toco)pon(1)},1400)}})},{threshold:.6});io3.observe(b.querySelector('.ep-ba__stage'))}
   });
+  // libro de la guía
+  var bk=d.querySelector('.ep-bk');
+  if(bk){
+    var pg=[].slice.call(bk.querySelectorAll('.ep-bk__pg')),bar=bk.querySelector('.ep-bk__bar'),cnt=bk.querySelector('.ep-bk__c'),bb=[].slice.call(bk.querySelectorAll('.ep-bk__b')),mq=window.matchMedia('(max-width:700px)'),cur=0,dir=1,en=(d.documentElement.lang||'').indexOf('en')===0,x0=null;
+    function sp(){return mq.matches?pg.map(function(_,k){return [k]}):[[0],[1,2],[3,4],[5,6],[7,8],[9]]}
+    function ver(i){var S=sp();i=Math.max(0,Math.min(S.length-1,i));cur=i;var s=S[i];
+      pg.forEach(function(p,k){var on=s.indexOf(k)>-1;p.classList.toggle('is-v',on);p.classList.remove('is-l','is-r');if(on&&s.length===2)p.classList.add(k===s[0]?'is-l':'is-r')});
+      if(s.length===1&&!mq.matches)bk.setAttribute('data-one',s[0]===0?'r':'l');else bk.removeAttribute('data-one');
+      bk.style.setProperty('--dir',dir);
+      var a=s[0],b=s[s.length-1],t=a===0?(en?'Cover':'Tapa'):(a===b?String(a):a+' – '+b);cnt.textContent=t+'  /  9';
+      bb[0].disabled=i===0;bb[1].disabled=i===S.length-1}
+    bb.forEach(function(b){b.addEventListener('click',function(){dir=+b.getAttribute('data-d');ver(cur+dir)})});
+    bk.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){dir=1;ver(cur+1)}else if(e.key==='ArrowLeft'){dir=-1;ver(cur-1)}});
+    bk.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    bk.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){dir=dx<0?1:-1;ver(cur+dir)}},{passive:true});
+    var chg=function(){ver(0)};if(mq.addEventListener)mq.addEventListener('change',chg);else if(mq.addListener)mq.addListener(chg);
+    bar.hidden=false;bk.classList.add('is-on');ver(0);
+  }
 })();

@@ -66,6 +66,26 @@
 .s-art .ep-g .s-fig{margin:0;border-radius:6px;overflow:hidden;background:#fff}
 .s-art .ep-g .s-fig img{border:0}
 .ep-g figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* libro de la guía */
+.ep-bk{margin:22px 0 14px;display:grid;gap:14px}
+.ep-bk__st{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.s-art .ep-bk__pg{margin:0;border:0;border-radius:6px;overflow:hidden;background:#fff;cursor:zoom-in}
+.s-art .ep-bk__pg img{display:block;width:100%;height:auto;border:0;background:#fff}
+.ep-bk.is-on .ep-bk__st{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-radius:8px;box-shadow:0 22px 48px rgba(0,0,0,.4)}
+.ep-bk.is-on .ep-bk__pg{display:none;border-radius:0}
+.ep-bk.is-on .ep-bk__pg.is-v{display:block;animation:ep-pg .5s var(--d-ease) both}
+.ep-bk.is-on .ep-bk__pg.is-l{border-radius:8px 0 0 8px;box-shadow:inset -22px 0 26px -20px rgba(0,0,0,.35)}
+.ep-bk.is-on .ep-bk__pg.is-r{border-radius:0 8px 8px 0;box-shadow:inset 22px 0 26px -20px rgba(0,0,0,.35)}
+.ep-bk.is-on[data-one="r"] .ep-bk__pg.is-v{grid-column:2;border-radius:0 8px 8px 0}
+.ep-bk.is-on[data-one="l"] .ep-bk__pg.is-v{grid-column:1;border-radius:8px 0 0 8px}
+@keyframes ep-pg{from{opacity:0;translate:calc(var(--dir,1)*14px) 0}to{opacity:1;translate:0 0}}
+.ep-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ep-bk__pg{position:relative}
+.ep-bk__bar{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.ep-bk__c{font:500 .8125rem/1 var(--d-mono);letter-spacing:.06em;color:var(--d-on-var);min-width:8ch;text-align:center}
+.ep-g--3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
+@media (max-width:700px){.ep-bk.is-on .ep-bk__st{grid-template-columns:minmax(0,1fr)}.ep-bk.is-on[data-one] .ep-bk__pg.is-v{grid-column:auto}.ep-bk.is-on .ep-bk__pg.is-v{border-radius:8px;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.ep-bk.is-on .ep-bk__pg.is-v{animation:none}}
 /* de quién es cada cosa */
 .ep-q{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:18px 0 24px}
 .ep-q>div{border:1px solid var(--d-outline-var);border-radius:var(--d-r-d-md);padding:16px 18px;border-inline-start:3px solid var(--c)}
